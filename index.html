@@ -8145,8 +8145,8 @@ print(f&quot;\nSentiment LSTM parameters: {params:,}&quot;)</code></pre>
 <p>Q = [[1, 0], [0, 1], [1, 1]]  (3 queries) K = [[1, 0], [0, 1], [0.5, 0.5]]  (3 keys) V = [[10, 0], [0, 10], [5, 5]]  (3 values)</p>
 <p>Step 1 — QKᵀ: [[1×1+0×0, 1×0+0×1, 1×0.5+0×0.5],   = [[1.0, 0.0, 0.5], [0×1+1×0, 0×0+1×1, 0×0.5+1×0.5],      [0.0, 1.0, 0.5], [1×1+1×0, 1×0+1×1, 1×0.5+1×0.5]]      [1.0, 1.0, 1.0]]</p>
 <p>Step 2 — Scale by √2 ≈ 1.414: [[0.707, 0.000, 0.354], [0.000, 0.707, 0.354], [0.707, 0.707, 0.707]]</p>
-<p>Step 3 — Softmax (row-wise): Row 1: [0.438, 0.216, 0.346]  — token 1 attends mostly to itself Row 2: [0.216, 0.438, 0.346]  — token 2 attends mostly to itself Row 3: [0.333, 0.333, 0.333]  — token 3 attends equally to all</p>
-<p>Step 4 — Multiply by V: Output row 1: 0.438×[10,0] + 0.216×[0,10] + 0.346×[5,5] = [6.11, 3.89] Output row 2: 0.216×[10,0] + 0.438×[0,10] + 0.346×[5,5] = [3.89, 6.11] Output row 3: 0.333×[10,0] + 0.333×[0,10] + 0.333×[5,5] = [5.00, 5.00]</p>
+<p>Step 3 — Softmax (row-wise): Row 1: [0.456, 0.225, 0.320]  — token 1 attends mostly to itself Row 2: [0.225, 0.456, 0.320]  — token 2 attends mostly to itself Row 3: [0.333, 0.333, 0.333]  — token 3 attends equally to all</p>
+<p>Step 4 — Multiply by V: Output row 1: 0.456×[10,0] + 0.225×[0,10] + 0.320×[5,5] = [6.16, 3.85] Output row 2: 0.225×[10,0] + 0.456×[0,10] + 0.320×[5,5] = [3.85, 6.16] Output row 3: 0.333×[10,0] + 0.333×[0,10] + 0.333×[5,5] = [5.00, 5.00]</p>
 <p><strong>Why √dₖ Scaling?</strong></p>
 <p>Without scaling, if dₖ = 512, the dot products are on the order of 512 (assuming unit-variance inputs). Softmax of such large values produces a nearly one-hot distribution — almost all weight goes to a single token, losing the ability to attend to multiple relevant positions. Dividing by √512 ≈ 22.6 brings values back to a reasonable range where softmax produces smooth, informative weights.</p>
 <p><strong>Attention as Weighted Average</strong></p>
@@ -8619,8 +8619,8 @@ for name, params in [(&quot;GPT-2 Small&quot;, 124e6), (&quot;GPT-2 Large&quot;,
 <p><strong>Worked Example — BPE Training:</strong></p>
 <p>Corpus: "aaabdaaabac" Initial vocabulary: {a, b, c, d}</p>
 <p>Iteration 1: Most frequent pair = "aa" (appears 4 times) → merge into "Z" "ZabdZabac" → vocab: {a, b, c, d, Z=aa}</p>
-<p>Iteration 2: Most frequent pair = "Za" (appears 3 times) → merge into "Y" "YbdYbac" → vocab: {a, b, c, d, Z=aa, Y=aaa}</p>
-<p>Iteration 3: Most frequent pair = "Yb" (appears 2 times) → merge into "X" "XdXac" → vocab: {a, b, c, d, Z=aa, Y=aaa, X=aaab}</p>
+<p>Iteration 2: Most frequent pair = "Za" and "ab" (tied at 2 each) → merge "ab" into "Y" "ZYdZYac" → vocab: {a, b, c, d, Z=aa, Y=ab}</p>
+<p>Iteration 3: Most frequent pair = "ZY" (appears 2 times) → merge into "X" "XdXac" → vocab: {a, b, c, d, Z=aa, Y=ab, X=aab}</p>
 <p><strong>The Embedding Layer — From IDs to Vectors</strong></p>
 <p>An embedding matrix E has shape (vocab_size × d_model). Token ID 42 simply looks up row 42 of E. This is a learned representation — during training, each token's embedding vector is adjusted so that semantically similar tokens end up with similar vectors. The lookup is equivalent to multiplying by a one-hot vector: if x = [0, 0, …, 1, …, 0] (1 at position 42), then x × E = row 42 of E.</p>
 <p><strong>The Full Forward Pass</strong></p>
