@@ -95,6 +95,24 @@
   .nav-item:hover { background: var(--primary-bg); color: var(--primary); }
   .nav-item.active { background: var(--primary-bg); color: var(--primary); font-weight: 600; }
 
+  .nav-group { margin-bottom: 2px; }
+  .nav-group-header {
+    display: flex; align-items: center; cursor: pointer;
+    border-radius: 6px; transition: background 0.15s;
+  }
+  .nav-group-header:hover { background: var(--primary-bg); }
+  .nav-group-header .nav-item { flex: 1; margin: 0; }
+  .nav-toggle {
+    font-size: 18px; padding: 0 10px; color: var(--text-muted);
+    transition: transform 0.2s; flex-shrink: 0; user-select: none;
+    line-height: 1; cursor: pointer;
+  }
+  .nav-toggle:hover { color: var(--primary); }
+  .nav-group-header.expanded .nav-toggle { transform: rotate(90deg); }
+  .nav-group-body { overflow: hidden; transition: max-height 0.3s ease, opacity 0.2s ease; }
+  .nav-group-body.collapsed { max-height: 0; opacity: 0; }
+  .nav-group-body.expanded { max-height: 3000px; opacity: 1; }
+
   .nav-level-header {
     font-weight: 700; font-size: 12.5px; margin-top: 14px; padding: 7px 10px;
     border-left: 3px solid var(--primary); border-radius: 0 5px 5px 0;
@@ -267,11 +285,12 @@
     <div class="sidebar-nav" id="sidebarNav">
       <a href="#curriculum-philosophy" class="nav-item nav-h2">Curriculum Philosophy</a>
 <a href="#math-connection-levels" class="nav-item nav-sub">Math Connection Levels</a>
-<a href="#level-overview" class="nav-item nav-level-header">Level Overview</a>
+<div class="nav-group"><div class="nav-group-header" data-target="navGroup0"><a href="#level-overview" class="nav-item nav-level-header" onclick="event.stopPropagation()">Level Overview</a><span class="nav-toggle">&#9654;</span></div><div class="nav-group-body collapsed" id="navGroup0">
 <a href="#level-dependency-map" class="nav-item nav-h2">Level Dependency Map</a>
 <a href="#recommended-paths-by-background" class="nav-item nav-h2">Recommended Paths by Background</a>
-<a href="#full-timeline-view" class="nav-item nav-level-header">Full Timeline View</a>
-<a href="#level-1-explorer-weeks-15" class="nav-item nav-level-header level-explorer">Level 1: Explorer (Weeks 1–5)</a>
+<a href="#full-timeline-view" class="nav-item nav-h2">Full Timeline View</a>
+</div></div>
+<div class="nav-group"><div class="nav-group-header level-explorer" data-target="navGroup1"><a href="#level-1-explorer-weeks-15" class="nav-item nav-level-header level-explorer" onclick="event.stopPropagation()">Level 1: Explorer (Weeks 1–5)</a><span class="nav-toggle">&#9654;</span></div><div class="nav-group-body collapsed" id="navGroup1">
 <a href="#week-1-orientation-the-ai-landscape" class="nav-item nav-h2">Week 1: Orientation &amp; The AI Landscape</a>
 <a href="#lesson-1-welcome-to-the-world-of-ai" class="nav-item nav-lesson"><span class="lesson-num">L1</span> Welcome to the World of AI</a>
 <a href="#lesson-2-how-did-we-get-here" class="nav-item nav-lesson"><span class="lesson-num">L2</span> How Did We Get Here?</a>
@@ -293,7 +312,8 @@
 <a href="#lesson-14-bias-when-ai-discriminates" class="nav-item nav-lesson"><span class="lesson-num">L14</span> Bias — When AI Discriminates</a>
 <a href="#lesson-15-deepfakes-safety-looking-ahead" class="nav-item nav-lesson"><span class="lesson-num">L15</span> Deepfakes, Safety &amp; Looking Ahead</a>
 <a href="#level-1-explorer-summary" class="nav-item nav-level-header level-explorer">Level 1: Explorer — Summary</a>
-<a href="#level-2-creator-weeks-611" class="nav-item nav-level-header level-creator">Level 2: Creator (Weeks 6–11)</a>
+</div></div>
+<div class="nav-group"><div class="nav-group-header level-creator" data-target="navGroup2"><a href="#level-2-creator-weeks-611" class="nav-item nav-level-header level-creator" onclick="event.stopPropagation()">Level 2: Creator (Weeks 6–11)</a><span class="nav-toggle">&#9654;</span></div><div class="nav-group-body collapsed" id="navGroup2">
 <a href="#week-6-statistics-distributions-data-literacy" class="nav-item nav-h2">Week 6: Statistics, Distributions &amp; Data Literacy</a>
 <a href="#lesson-16-descriptive-statistics-summarizing-the-world" class="nav-item nav-lesson"><span class="lesson-num">L16</span> Descriptive Statistics — Summarizing the World</a>
 <a href="#lesson-17-probability-distributions-the-shape-of-data" class="nav-item nav-lesson"><span class="lesson-num">L17</span> Probability Distributions — The Shape of Data</a>
@@ -317,7 +337,8 @@
 <a href="#lesson-31-advanced-prompting-prompt-security" class="nav-item nav-lesson"><span class="lesson-num">L31</span> Advanced Prompting &amp; Prompt Security</a>
 <a href="#lesson-32-evaluating-prompts-systematically" class="nav-item nav-lesson"><span class="lesson-num">L32</span> Evaluating Prompts Systematically</a>
 <a href="#level-2-creator-summary" class="nav-item nav-level-header level-creator">Level 2: Creator — Summary</a>
-<a href="#level-3-innovator-weeks-1217" class="nav-item nav-level-header level-innovator">Level 3: Innovator (Weeks 12–17)</a>
+</div></div>
+<div class="nav-group"><div class="nav-group-header level-innovator" data-target="navGroup3"><a href="#level-3-innovator-weeks-1217" class="nav-item nav-level-header level-innovator" onclick="event.stopPropagation()">Level 3: Innovator (Weeks 12–17)</a><span class="nav-toggle">&#9654;</span></div><div class="nav-group-body collapsed" id="navGroup3">
 <a href="#week-12-feature-engineering-model-selection" class="nav-item nav-h2">Week 12: Feature Engineering &amp; Model Selection</a>
 <a href="#lesson-33-feature-engineering-the-art-of-representation" class="nav-item nav-lesson"><span class="lesson-num">L33</span> Feature Engineering — The Art of Representation</a>
 <a href="#lesson-34-clustering-pca-finding-structure-without-labels" class="nav-item nav-lesson"><span class="lesson-num">L34</span> Clustering &amp; PCA — Finding Structure Without Labels</a>
@@ -343,7 +364,8 @@
 <a href="#lesson-49-agent-reliability-safety-guardrails" class="nav-item nav-lesson"><span class="lesson-num">L49</span> Agent Reliability, Safety &amp; Guardrails</a>
 <a href="#lesson-50-deployment-from-notebook-to-production" class="nav-item nav-lesson"><span class="lesson-num">L50</span> Deployment — From Notebook to Production</a>
 <a href="#level-3-innovator-summary" class="nav-item nav-level-header level-innovator">Level 3: Innovator — Summary</a>
-<a href="#level-4-researcher-weeks-1824" class="nav-item nav-level-header level-researcher">Level 4: Researcher (Weeks 18–24)</a>
+</div></div>
+<div class="nav-group"><div class="nav-group-header level-researcher" data-target="navGroup4"><a href="#level-4-researcher-weeks-1824" class="nav-item nav-level-header level-researcher" onclick="event.stopPropagation()">Level 4: Researcher (Weeks 18–24)</a><span class="nav-toggle">&#9654;</span></div><div class="nav-group-body collapsed" id="navGroup4">
 <a href="#week-18-linear-algebra-for-ai" class="nav-item nav-h2">Week 18: Linear Algebra for AI</a>
 <a href="#lesson-51-vectors-the-language-of-ai" class="nav-item nav-lesson"><span class="lesson-num">L51</span> Vectors — The Language of AI</a>
 <a href="#lesson-52-matrices-transformations-in-action" class="nav-item nav-lesson"><span class="lesson-num">L52</span> Matrices — Transformations in Action</a>
@@ -360,12 +382,13 @@
 <a href="#lesson-61-reading-a-research-paper" class="nav-item nav-lesson"><span class="lesson-num">L61</span> Reading a Research Paper</a>
 <a href="#lesson-62-tokenization-building-a-tiny-language-model" class="nav-item nav-lesson"><span class="lesson-num">L62</span> Tokenization &amp; Building a Tiny Language Model</a>
 <a href="#lesson-63-scaling-laws-rlhf-what-comes-next" class="nav-item nav-lesson"><span class="lesson-num">L63</span> Scaling Laws, RLHF &amp; What Comes Next</a>
-<a href="#week-2324-capstone" class="nav-item nav-level-header level-capstone">Week 23–24: Capstone</a>
+<a href="#week-2324-capstone" class="nav-item nav-h2">Week 23–24: Capstone</a>
 <a href="#structure" class="nav-item nav-sub">Structure</a>
 <a href="#capstone-project-ideas-by-level-focus" class="nav-item nav-sub">Capstone Project Ideas by Level Focus</a>
 <a href="#capstone-requirements" class="nav-item nav-sub">Capstone Requirements</a>
 <a href="#level-4-researcher-summary" class="nav-item nav-level-header level-researcher">Level 4: Researcher — Summary</a>
-<a href="#level-5-practitioner-weeks-2530" class="nav-item nav-level-header level-practitioner">Level 5: Practitioner (Weeks 25–30)</a>
+</div></div>
+<div class="nav-group"><div class="nav-group-header level-practitioner" data-target="navGroup5"><a href="#level-5-practitioner-weeks-2530" class="nav-item nav-level-header level-practitioner" onclick="event.stopPropagation()">Level 5: Practitioner (Weeks 25–30)</a><span class="nav-toggle">&#9654;</span></div><div class="nav-group-body collapsed" id="navGroup5">
 <a href="#week-25-probability-theory-bayesian-methods" class="nav-item nav-h2">Week 25: Probability Theory &amp; Bayesian Methods</a>
 <a href="#lesson-64-probability-theory-bayesian-methods" class="nav-item nav-lesson"><span class="lesson-num">L64</span> Probability Theory &amp; Bayesian Methods</a>
 <a href="#week-2627-generative-models" class="nav-item nav-h2">Week 26–27: Generative Models</a>
@@ -378,14 +401,16 @@
 <a href="#week-30-research-practice" class="nav-item nav-h2">Week 30: Research Practice</a>
 <a href="#lesson-70-reproducing-a-research-paper" class="nav-item nav-lesson"><span class="lesson-num">L70</span> Reproducing a Research Paper</a>
 <a href="#level-5-practitioner-summary" class="nav-item nav-level-header level-practitioner">Level 5: Practitioner — Summary</a>
+</div></div>
 <a href="#quick-reference-free-resource-master-list" class="nav-item nav-level-header">Quick Reference: Free Resource Master List</a>
-<a href="#math-curriculum-cross-reference" class="nav-item nav-level-header">Math Curriculum Cross-Reference</a>
+<div class="nav-group"><div class="nav-group-header" data-target="navGroup7"><a href="#math-curriculum-cross-reference" class="nav-item nav-level-header" onclick="event.stopPropagation()">Math Curriculum Cross-Reference</a><span class="nav-toggle">&#9654;</span></div><div class="nav-group-body collapsed" id="navGroup7">
 <a href="#foundational-math-ml1" class="nav-item nav-sub">Foundational Math (ML1)</a>
 <a href="#algebra-geometry-ml2" class="nav-item nav-sub">Algebra &amp; Geometry (ML2)</a>
 <a href="#statistics-probability-ml2" class="nav-item nav-sub">Statistics &amp; Probability (ML2)</a>
 <a href="#pre-calculus-advanced-ml3" class="nav-item nav-sub">Pre-Calculus &amp; Advanced (ML3)</a>
 <a href="#calculus-linear-algebra-ml4" class="nav-item nav-sub">Calculus &amp; Linear Algebra (ML4)</a>
 <a href="#graduate-mathematics-ml5" class="nav-item nav-sub">Graduate Mathematics (ML5)</a>
+</div></div>
     </div>
   </nav>
 
@@ -10770,10 +10795,64 @@ for name, fid, inception in ablations:
     document.querySelectorAll('.nav-item').forEach(a => {
       a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? '' : 'none';
     });
+    // Expand all groups when searching, collapse when cleared
+    document.querySelectorAll('.nav-group-body').forEach(body => {
+      const header = body.parentElement.querySelector('.nav-group-header');
+      if (q) {
+        body.classList.remove('collapsed');
+        body.classList.add('expanded');
+        header.classList.add('expanded');
+      } else {
+        body.classList.remove('expanded');
+        body.classList.add('collapsed');
+        header.classList.remove('expanded');
+      }
+    });
+  }
+
+  // Collapsible sidebar groups
+  document.querySelectorAll('.nav-group-header').forEach(header => {
+    header.addEventListener('click', (e) => {
+      // Don't toggle if user clicked the actual link
+      if (e.target.closest('a')) return;
+      const targetId = header.dataset.target;
+      const body = document.getElementById(targetId);
+      const isExpanded = body.classList.contains('expanded');
+      if (isExpanded) {
+        body.classList.remove('expanded');
+        body.classList.add('collapsed');
+        header.classList.remove('expanded');
+      } else {
+        body.classList.remove('collapsed');
+        body.classList.add('expanded');
+        header.classList.add('expanded');
+      }
+    });
+    // Also toggle on clicking the arrow
+    const toggle = header.querySelector('.nav-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        header.click();
+      });
+    }
+  });
+
+  function expandGroupContaining(el) {
+    const group = el.closest('.nav-group');
+    if (group) {
+      const body = group.querySelector('.nav-group-body');
+      const header = group.querySelector('.nav-group-header');
+      if (body && !body.classList.contains('expanded')) {
+        body.classList.remove('collapsed');
+        body.classList.add('expanded');
+        header.classList.add('expanded');
+      }
+    }
   }
 
   // Active sidebar tracking
-  const headings = document.querySelectorAll('h2[id], h3[id]');
+  const headings = document.querySelectorAll('h1[id], h2[id], h3[id]');
   const navLinks = document.querySelectorAll('.nav-item');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -10783,7 +10862,7 @@ for name, fid, inception in ablations:
           const href = a.getAttribute('href');
           if (href === '#' + id) {
             a.classList.add('active');
-            // Scroll sidebar to show active item
+            expandGroupContaining(a);
             a.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           } else {
             a.classList.remove('active');
