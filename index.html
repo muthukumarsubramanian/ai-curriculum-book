@@ -103,7 +103,8 @@
   .nav-level-header.level-creator { border-color: var(--blue); }
   .nav-level-header.level-innovator { border-color: var(--purple); }
   .nav-level-header.level-researcher { border-color: var(--amber); }
-  .nav-level-header.level-capstone { border-color: var(--red); }
+  .nav-level-header.level-practitioner { border-color: var(--red); }
+  .nav-level-header.level-capstone { border-color: #888; }
 
   .nav-h2 { padding-left: 16px; font-weight: 500; }
   .nav-sub { padding-left: 16px; font-size: 12px; color: var(--text-muted); }
@@ -258,7 +259,7 @@
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <h1>AI Curriculum for Everyone</h1>
-      <div class="tagline">Explorer &rarr; Creator &rarr; Innovator &rarr; Researcher</div>
+      <div class="tagline">Explorer &rarr; Creator &rarr; Innovator &rarr; Researcher &rarr; Practitioner</div>
     </div>
     <div class="sidebar-search">
       <input type="text" id="searchInput" placeholder="Search lessons..." oninput="filterNav(this.value)">
@@ -270,6 +271,7 @@
 <a href="#level-dependency-map" class="nav-item nav-h2">Level Dependency Map</a>
 <a href="#recommended-paths-by-background" class="nav-item nav-h2">Recommended Paths by Background</a>
 <a href="#full-timeline-view" class="nav-item nav-level-header">Full Timeline View</a>
+<a href="#level-1-explorer-weeks-15" class="nav-item nav-level-header level-explorer">Level 1: Explorer (Weeks 1–5)</a>
 <a href="#week-1-orientation-the-ai-landscape" class="nav-item nav-h2">Week 1: Orientation &amp; The AI Landscape</a>
 <a href="#lesson-1-welcome-to-the-world-of-ai" class="nav-item nav-lesson"><span class="lesson-num">L1</span> Welcome to the World of AI</a>
 <a href="#lesson-2-how-did-we-get-here" class="nav-item nav-lesson"><span class="lesson-num">L2</span> How Did We Get Here?</a>
@@ -291,6 +293,7 @@
 <a href="#lesson-14-bias-when-ai-discriminates" class="nav-item nav-lesson"><span class="lesson-num">L14</span> Bias — When AI Discriminates</a>
 <a href="#lesson-15-deepfakes-safety-looking-ahead" class="nav-item nav-lesson"><span class="lesson-num">L15</span> Deepfakes, Safety &amp; Looking Ahead</a>
 <a href="#level-1-explorer-summary" class="nav-item nav-level-header level-explorer">Level 1: Explorer — Summary</a>
+<a href="#level-2-creator-weeks-611" class="nav-item nav-level-header level-creator">Level 2: Creator (Weeks 6–11)</a>
 <a href="#week-6-statistics-distributions-data-literacy" class="nav-item nav-h2">Week 6: Statistics, Distributions &amp; Data Literacy</a>
 <a href="#lesson-16-descriptive-statistics-summarizing-the-world" class="nav-item nav-lesson"><span class="lesson-num">L16</span> Descriptive Statistics — Summarizing the World</a>
 <a href="#lesson-17-probability-distributions-the-shape-of-data" class="nav-item nav-lesson"><span class="lesson-num">L17</span> Probability Distributions — The Shape of Data</a>
@@ -314,6 +317,7 @@
 <a href="#lesson-31-advanced-prompting-prompt-security" class="nav-item nav-lesson"><span class="lesson-num">L31</span> Advanced Prompting &amp; Prompt Security</a>
 <a href="#lesson-32-evaluating-prompts-systematically" class="nav-item nav-lesson"><span class="lesson-num">L32</span> Evaluating Prompts Systematically</a>
 <a href="#level-2-creator-summary" class="nav-item nav-level-header level-creator">Level 2: Creator — Summary</a>
+<a href="#level-3-innovator-weeks-1217" class="nav-item nav-level-header level-innovator">Level 3: Innovator (Weeks 12–17)</a>
 <a href="#week-12-feature-engineering-model-selection" class="nav-item nav-h2">Week 12: Feature Engineering &amp; Model Selection</a>
 <a href="#lesson-33-feature-engineering-the-art-of-representation" class="nav-item nav-lesson"><span class="lesson-num">L33</span> Feature Engineering — The Art of Representation</a>
 <a href="#lesson-34-clustering-pca-finding-structure-without-labels" class="nav-item nav-lesson"><span class="lesson-num">L34</span> Clustering &amp; PCA — Finding Structure Without Labels</a>
@@ -339,6 +343,7 @@
 <a href="#lesson-49-agent-reliability-safety-guardrails" class="nav-item nav-lesson"><span class="lesson-num">L49</span> Agent Reliability, Safety &amp; Guardrails</a>
 <a href="#lesson-50-deployment-from-notebook-to-production" class="nav-item nav-lesson"><span class="lesson-num">L50</span> Deployment — From Notebook to Production</a>
 <a href="#level-3-innovator-summary" class="nav-item nav-level-header level-innovator">Level 3: Innovator — Summary</a>
+<a href="#level-4-researcher-weeks-1824" class="nav-item nav-level-header level-researcher">Level 4: Researcher (Weeks 18–24)</a>
 <a href="#week-18-linear-algebra-for-ai" class="nav-item nav-h2">Week 18: Linear Algebra for AI</a>
 <a href="#lesson-51-vectors-the-language-of-ai" class="nav-item nav-lesson"><span class="lesson-num">L51</span> Vectors — The Language of AI</a>
 <a href="#lesson-52-matrices-transformations-in-action" class="nav-item nav-lesson"><span class="lesson-num">L52</span> Matrices — Transformations in Action</a>
@@ -360,6 +365,7 @@
 <a href="#capstone-project-ideas-by-level-focus" class="nav-item nav-sub">Capstone Project Ideas by Level Focus</a>
 <a href="#capstone-requirements" class="nav-item nav-sub">Capstone Requirements</a>
 <a href="#level-4-researcher-summary" class="nav-item nav-level-header level-researcher">Level 4: Researcher — Summary</a>
+<a href="#level-5-practitioner-weeks-2530" class="nav-item nav-level-header level-practitioner">Level 5: Practitioner (Weeks 25–30)</a>
 <a href="#week-25-probability-theory-bayesian-methods" class="nav-item nav-h2">Week 25: Probability Theory &amp; Bayesian Methods</a>
 <a href="#lesson-64-probability-theory-bayesian-methods" class="nav-item nav-lesson"><span class="lesson-num">L64</span> Probability Theory &amp; Bayesian Methods</a>
 <a href="#week-2627-generative-models" class="nav-item nav-h2">Week 26–27: Generative Models</a>
@@ -371,7 +377,7 @@
 <a href="#lesson-69-gpu-programming-model-optimization" class="nav-item nav-lesson"><span class="lesson-num">L69</span> GPU Programming &amp; Model Optimization</a>
 <a href="#week-30-research-practice" class="nav-item nav-h2">Week 30: Research Practice</a>
 <a href="#lesson-70-reproducing-a-research-paper" class="nav-item nav-lesson"><span class="lesson-num">L70</span> Reproducing a Research Paper</a>
-<a href="#level-5-practitioner-summary" class="nav-item nav-h2">Level 5: Practitioner — Summary</a>
+<a href="#level-5-practitioner-summary" class="nav-item nav-level-header level-practitioner">Level 5: Practitioner — Summary</a>
 <a href="#quick-reference-free-resource-master-list" class="nav-item nav-level-header">Quick Reference: Free Resource Master List</a>
 <a href="#math-curriculum-cross-reference" class="nav-item nav-level-header">Math Curriculum Cross-Reference</a>
 <a href="#foundational-math-ml1" class="nav-item nav-sub">Foundational Math (ML1)</a>
