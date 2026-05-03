@@ -1,2 +1,13 @@
-*.md
-*.py
+# MkDocs build output (deployed via gh-pages branch, not committed)
+site/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Migration / extraction artifacts (not part of the published site)
+ai-curriculum.md
+convert_curriculum.py
+scripts/

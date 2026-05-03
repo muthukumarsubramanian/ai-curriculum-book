@@ -1,0 +1,134 @@
+site_name: AI Curriculum for Everyone
+site_description: A complete, hands-on curriculum for learning AI from first principles.
+site_url: https://muthukumarsubramanian.github.io/ai-curriculum-book/
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: indigo
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink:
+      repo_url_shorthand: true
+      social_url_shorthand: true
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra_javascript:
+  - assets/javascripts/os-color-scheme.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - assets/javascripts/goatcounter.js
+  - assets/javascripts/lesson-meta.js
+  - assets/javascripts/lesson-toc.js
+
+nav:
+  - Home: index.md
+  - Overview:
+    - Curriculum Philosophy: philosophy.md
+    - Level Overview: level-overview.md
+    - Level Dependency Map: dependency-map.md
+    - Recommended Paths: paths.md
+    - Full Timeline: timeline.md
+  - "Level 1: Explorer":
+    - Overview: level-1/index.md
+    - "Week 1 · Orientation": level-1/week-01-orientation-the-ai-landscape.md
+    - "Week 2 · Image Generation": level-1/week-02-image-generation-visual-ai.md
+    - "Week 3 · Music & Video": level-1/week-03-music-video-text-generation.md
+    - "Week 4 · Numbers & Data": level-1/week-04-numbers-data-how-ai.md
+    - "Week 5 · Ethics & Safety": level-1/week-05-ethics-safety-responsibility.md
+  - "Level 2: Creator":
+    - Overview: level-2/index.md
+    - "Week 6 · Statistics": level-2/week-06-statistics-distributions-data-literacy.md
+    - "Week 7 · Problem Framing": level-2/week-07-problem-framing-your-first.md
+    - "Week 8–9 · Domain AI": level-2/week-08-09-domain-ai-building-prototypes.md
+    - "Week 10 · Neural Networks": level-2/week-10-how-models-learn-neural.md
+    - "Week 11 · Prompt Engineering": level-2/week-11-prompt-engineering-systematic-evaluation.md
+  - "Level 3: Innovator":
+    - Overview: level-3/index.md
+    - "Week 12 · Feature Engineering": level-3/week-12-feature-engineering-model-selection.md
+    - "Week 13 · Classical ML": level-3/week-13-classical-ml-algorithms-deep.md
+    - "Week 14 · Transfer Learning": level-3/week-14-transfer-learning-fine-tuning.md
+    - "Week 15 · Time Series & Recs": level-3/week-15-time-series-recommendation-systems.md
+    - "Week 16 · AI Agents": level-3/week-16-building-ai-agents.md
+    - "Week 17 · Multi-Agent & Deploy": level-3/week-17-multi-agent-systems-deployment.md
+  - "Level 4: Researcher":
+    - Overview: level-4/index.md
+    - "Week 18 · Linear Algebra": level-4/week-18-linear-algebra-for-ai.md
+    - "Week 19–20 · Calculus & Backprop": level-4/week-19-20-calculus-backpropagation-deep-neural.md
+    - "Week 21–22 · Transformers": level-4/week-21-22-transformers-attention.md
+    - "Week 23–24 · Capstone": level-4/week-23-24-capstone.md
+  - "Level 5: Practitioner":
+    - Overview: level-5/index.md
+    - "Week 25 · Probability": level-5/week-25-probability-theory-bayesian-methods.md
+    - "Week 26–27 · Generative Models": level-5/week-26-27-generative-models.md
+    - "Week 28–29 · Systems & Scale": level-5/week-28-29-systems-scale.md
+    - "Week 30 · Research Practice": level-5/week-30-research-practice.md
+  - Reference:
+    - "Quick Reference": reference/quick-reference.md
+    - "Math Cross-Reference": reference/math-cross-reference.md

@@ -1,0 +1,231 @@
+/* Tighter, LM-Studio-style grid cards */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > .card,
+.md-typeset .grid > .card {
+  border-radius: 10px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  transition: border-color 120ms ease, transform 120ms ease, background-color 120ms ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > .card:hover {
+  border-color: var(--md-accent-fg-color);
+  background-color: var(--md-default-bg-color);
+  transform: translateY(-1px);
+}
+
+/* Slightly larger card icons */
+.md-typeset .grid.cards .lg {
+  font-size: 1.4rem;
+}
+
+/* Dark mode: subtle elevated card surface */
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li,
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > .card {
+  background-color: hsla(0, 0%, 100%, 0.02);
+  border-color: hsla(0, 0%, 100%, 0.08);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li:hover,
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > .card:hover {
+  background-color: hsla(0, 0%, 100%, 0.04);
+  border-color: hsla(231, 48%, 60%, 0.6);
+}
+
+/* Single-line nav titles — never wrap; truncate with ellipsis. */
+.md-nav__title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Compact uppercase styling for nested section headers
+   (Level 1, Level 2, Overview, etc.) — but NOT the top-level
+   site title at the top of the sidebar. */
+.md-nav--primary .md-nav__item .md-nav__title,
+.md-nav .md-nav .md-nav__title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  opacity: 0.7;
+}
+
+/* Top-of-sidebar site title: solid background so content scrolling
+   underneath doesn't bleed through the sticky header. */
+.md-sidebar--primary .md-nav--primary > .md-nav__title {
+  background-color: var(--md-default-bg-color);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 0.2rem 0.3rem -0.2rem rgba(0, 0, 0, 0.2);
+}
+
+/* Make the header less heavy */
+.md-header {
+  box-shadow: 0 0 0.2rem rgba(0, 0, 0, 0.1), 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
+}
+
+/* Slightly tighter content width for readability */
+.md-grid {
+  max-width: 76rem;
+}
+
+/* Code blocks: subtler background in dark mode */
+[data-md-color-scheme="slate"] .md-typeset pre > code,
+[data-md-color-scheme="slate"] .md-typeset code {
+  background-color: hsla(0, 0%, 100%, 0.04);
+}
+
+/* Hide scrollbars in both sidebars (still scrollable on hover/wheel) */
+.md-sidebar__scrollwrap {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.md-sidebar__scrollwrap::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Single-line nav links — clip with ellipsis if they overflow.
+   The full title is set via the `title` attribute by Material, so
+   hovering reveals the long form. */
+.md-nav__link {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tighter line height in the nav for a denser look */
+.md-nav__item {
+  padding: 0;
+}
+.md-nav__link {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+/* ---- Inline SVG diagrams (ported from legacy index.html) ---- */
+.md-typeset .diagram-wrapper {
+  margin: 24px 0;
+  text-align: center;
+}
+.md-typeset .diagram-wrapper svg {
+  max-width: 100%;
+  height: auto;
+}
+.md-typeset .diagram-caption {
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ---- Custom right-side lesson TOC ---- */
+.lesson-toc {
+  font-size: 0.7rem;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.lesson-toc__title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.65rem;
+  opacity: 0.7;
+  margin: 0 0 0.6rem 0.3rem;
+}
+
+.lesson-toc__card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 0.55rem 0.7rem;
+  margin: 0 0.3rem 0.4rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  border-left: 2px solid var(--md-default-fg-color--lightest);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.lesson-toc__card:hover {
+  background-color: hsla(0, 0%, 50%, 0.06);
+  border-left-color: var(--md-accent-fg-color);
+}
+.lesson-toc__card.is-active {
+  background-color: hsla(231, 48%, 60%, 0.08);
+  border-left-color: var(--md-accent-fg-color);
+}
+[data-md-color-scheme="slate"] .lesson-toc__card.is-active {
+  background-color: hsla(231, 48%, 70%, 0.12);
+}
+
+.lesson-toc__num {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+  font-weight: 600;
+}
+.lesson-toc__topic {
+  font-weight: 600;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  margin-top: 0.1rem;
+  /* allow wrap here — short titles look bad clipped */
+  white-space: normal;
+}
+
+.lesson-toc__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.45rem;
+}
+.lesson-toc__badge {
+  font-size: 0.6rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.lesson-toc__badge--level.level-explorer { background: hsla(150, 60%, 45%, 0.15); border-color: hsla(150, 60%, 45%, 0.45); }
+.lesson-toc__badge--level.level-creator   { background: hsla(40,  90%, 50%, 0.15); border-color: hsla(40,  90%, 50%, 0.45); }
+.lesson-toc__badge--level.level-innovator { background: hsla(280, 60%, 60%, 0.15); border-color: hsla(280, 60%, 60%, 0.45); }
+.lesson-toc__badge--level.level-researcher{ background: hsla(210, 80%, 55%, 0.15); border-color: hsla(210, 80%, 55%, 0.45); }
+.lesson-toc__badge--level.level-practitioner{ background: hsla(0, 70%, 55%, 0.15); border-color: hsla(0, 70%, 55%, 0.45); }
+.lesson-toc__badge--week { opacity: 0.75; }
+.lesson-toc__badge--math {
+  background: hsla(231, 48%, 60%, 0.12);
+  border-color: hsla(231, 48%, 60%, 0.4);
+  font-family: var(--md-code-font, monospace);
+  font-size: 0.58rem;
+}
+
+.lesson-toc__concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.4rem;
+}
+.lesson-toc__concept {
+  font-size: 0.6rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  background: hsla(0, 0%, 50%, 0.08);
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* When our custom TOC is active, hide Material's entire built-in
+   secondary nav (label + list). Material's scroll-spy keeps operating
+   on the hidden DOM. The lesson-toc panel sits as a sibling inside
+   .md-sidebar__inner, completely outside Material's nav element. */
+.md-sidebar--secondary.lesson-toc-active .md-nav--secondary {
+  display: none !important;
+}
