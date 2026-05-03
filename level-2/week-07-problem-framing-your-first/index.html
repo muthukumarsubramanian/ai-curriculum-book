@@ -1,0 +1,2291 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A complete, hands-on curriculum for learning AI from first principles.">
+      
+      
+      
+        <link rel="canonical" href="https://muthukumarsubramanian.github.io/ai-curriculum-book/level-2/week-07-problem-framing-your-first/">
+      
+      
+        <link rel="prev" href="../week-06-statistics-distributions-data-literacy/">
+      
+      
+        <link rel="next" href="../week-08-09-domain-ai-building-prototypes/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.49">
+    
+    
+      
+        <title>Week 7 · Problem Framing - AI Curriculum for Everyone</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.6f8fc17f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#week-7-problem-framing-your-first-ml-algorithm" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Curriculum for Everyone" class="md-header__button md-logo" aria-label="AI Curriculum for Everyone" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Curriculum for Everyone
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Week 7 · Problem Framing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Curriculum for Everyone" class="md-nav__button md-logo" aria-label="AI Curriculum for Everyone" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Curriculum for Everyone
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Overview
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../philosophy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Curriculum Philosophy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Level Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dependency-map/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Level Dependency Map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paths/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Recommended Paths
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../timeline/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Full Timeline
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../level-1/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Level 1: Explorer
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Level 1: Explorer
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-1/week-01-orientation-the-ai-landscape/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 1 · Orientation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-1/week-02-image-generation-visual-ai/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 2 · Image Generation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-1/week-03-music-video-text-generation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 3 · Music & Video
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-1/week-04-numbers-data-how-ai/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 4 · Numbers & Data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-1/week-05-ethics-safety-responsibility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 5 · Ethics & Safety
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Level 2: Creator
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Level 2: Creator
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-06-statistics-distributions-data-literacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 6 · Statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Week 7 · Problem Framing
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Week 7 · Problem Framing
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#week-7-problem-framing-your-first-ml-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Week 7: Problem Framing &amp; Your First ML Algorithm
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 7: Problem Framing & Your First ML Algorithm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lesson-19-framing-an-ai-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lesson 19: Framing an AI Problem
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-20-k-nearest-neighbors-your-first-real-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lesson 20: k-Nearest Neighbors — Your First Real Algorithm
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-21-linear-regression-drawing-the-best-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lesson 21: Linear Regression — Drawing the Best Line
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-08-09-domain-ai-building-prototypes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 8–9 · Domain AI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-10-how-models-learn-neural/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 10 · Neural Networks
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../week-11-prompt-engineering-systematic-evaluation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 11 · Prompt Engineering
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../level-3/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Level 3: Innovator
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Level 3: Innovator
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-3/week-12-feature-engineering-model-selection/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 12 · Feature Engineering
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-3/week-13-classical-ml-algorithms-deep/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 13 · Classical ML
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-3/week-14-transfer-learning-fine-tuning/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 14 · Transfer Learning
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-3/week-15-time-series-recommendation-systems/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 15 · Time Series & Recs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-3/week-16-building-ai-agents/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 16 · AI Agents
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-3/week-17-multi-agent-systems-deployment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 17 · Multi-Agent & Deploy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../level-4/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Level 4: Researcher
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Level 4: Researcher
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-4/week-18-linear-algebra-for-ai/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 18 · Linear Algebra
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-4/week-19-20-calculus-backpropagation-deep-neural/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 19–20 · Calculus & Backprop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-4/week-21-22-transformers-attention/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 21–22 · Transformers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-4/week-23-24-capstone/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 23–24 · Capstone
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../level-5/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Level 5: Practitioner
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Level 5: Practitioner
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-5/week-25-probability-theory-bayesian-methods/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 25 · Probability
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-5/week-26-27-generative-models/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 26–27 · Generative Models
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-5/week-28-29-systems-scale/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 28–29 · Systems & Scale
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../level-5/week-30-research-practice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Week 30 · Research Practice
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/quick-reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quick Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/math-cross-reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Math Cross-Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#week-7-problem-framing-your-first-ml-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Week 7: Problem Framing &amp; Your First ML Algorithm
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 7: Problem Framing & Your First ML Algorithm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lesson-19-framing-an-ai-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lesson 19: Framing an AI Problem
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-20-k-nearest-neighbors-your-first-real-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lesson 20: k-Nearest Neighbors — Your First Real Algorithm
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-21-linear-regression-drawing-the-best-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lesson 21: Linear Regression — Drawing the Best Line
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  <h1>Week 7 · Problem Framing</h1>
+
+<h2 id="week-7-problem-framing-your-first-ml-algorithm">Week 7: Problem Framing &amp; Your First ML Algorithm<a class="headerlink" href="#week-7-problem-framing-your-first-ml-algorithm" title="Permanent link">&para;</a></h2>
+<h3 id="lesson-19-framing-an-ai-problem">Lesson 19: Framing an AI Problem<a class="headerlink" href="#lesson-19-framing-an-ai-problem" title="Permanent link">&para;</a></h3>
+<p>The difference between someone who says "I want to use AI for healthcare" and an engineer who says "I want to classify chest X-rays as normal or pneumonia with &gt;90% recall using a CNN trained on the NIH ChestX-ray14 dataset" is <strong>problem framing</strong>. It's the most important skill in applied AI — and the one most often skipped.</p>
+<p>A well-framed problem has four components:
+1. <strong>Input (X):</strong> What data goes into the model? (e.g., a 224×224 pixel chest X-ray image)
+2. <strong>Output (Y):</strong> What should the model predict? (e.g., "normal" or "pneumonia")
+3. <strong>Success metric:</strong> How do we measure if the model is good enough? (e.g., recall &gt; 90%)
+4. <strong>Baseline:</strong> What's the simplest approach we're trying to beat? (e.g., random guessing = 50%)</p>
+<p><strong>The Three Paradigms of Machine Learning:</strong></p>
+<p><strong>Supervised learning:</strong> You give the model labeled examples — "this image is a cat, this one is a dog" — and it learns to predict labels for new, unseen examples. This is the most common type and includes classification (predict a category) and regression (predict a number).</p>
+<p><strong>Unsupervised learning:</strong> No labels. The model finds hidden structure in data on its own — grouping similar customers, detecting unusual transactions, or reducing the number of variables. You'll explore this in Lesson 34 (Clustering &amp; PCA).</p>
+<p><strong>Reinforcement learning:</strong> An agent learns by trial and error in an environment, receiving rewards for good actions and penalties for bad ones. This is how AlphaGo learned to play Go and how robots learn to walk. It's powerful but requires many iterations and is harder to set up.</p>
+<p><strong>Math Connection (ML2 — Algebra &amp; Functions):</strong></p>
+<p>Every ML model is fundamentally a <strong>function</strong>: y = f(x). In algebra, you learned that a function maps an input to an output. An AI model does the same thing — it learns a function from data.</p>
+<ul>
+<li>For <strong>classification</strong>: f maps an input to a category. f(chest_xray) → "pneumonia" or "normal"</li>
+<li>For <strong>regression</strong>: f maps an input to a number. f(house_features) → $425,000</li>
+</ul>
+<p><em>Worked example — the accuracy trap:</em></p>
+<p>A hospital wants a model to detect cancer. In their dataset, 90% of patients are healthy and 10% have cancer.</p>
+<p>A model that <strong>always says "no cancer"</strong> achieves 90% accuracy — sounds great, right? But it misses every single cancer patient. This is called the <strong>accuracy paradox</strong>.</p>
+<p>Better metrics for imbalanced data:
+- <strong>Precision</strong> = true positives / (true positives + false positives) = "Of everyone I flagged, how many actually have it?"
+- <strong>Recall</strong> = true positives / (true positives + false negatives) = "Of everyone who has it, how many did I catch?"
+- For cancer detection, <strong>recall</strong> matters most — you'd rather flag some healthy patients (lower precision) than miss a cancer patient (low recall).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># The accuracy paradox in action</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">total_patients</span> <span class="o">=</span> <span class="mi">1000</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">cancer_patients</span> <span class="o">=</span> <span class="mi">100</span>   <span class="c1"># 10%</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">healthy_patients</span> <span class="o">=</span> <span class="mi">900</span>  <span class="c1"># 90%</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Model 1: Always says &quot;no cancer&quot;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">model1_correct</span> <span class="o">=</span> <span class="n">healthy_patients</span>  <span class="c1"># Gets all healthy right, misses all cancer</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">model1_accuracy</span> <span class="o">=</span> <span class="n">model1_correct</span> <span class="o">/</span> <span class="n">total_patients</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">model1_recall</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">/</span> <span class="n">cancer_patients</span>  <span class="c1"># Catches 0 out of 100 cancer patients</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># Model 2: Actually tries to detect cancer</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">true_positives</span> <span class="o">=</span> <span class="mi">85</span>    <span class="c1"># Correctly identifies 85 of 100 cancer patients</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">false_positives</span> <span class="o">=</span> <span class="mi">50</span>   <span class="c1"># Incorrectly flags 50 healthy patients</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">true_negatives</span> <span class="o">=</span> <span class="mi">850</span>   <span class="c1"># Correctly identifies 850 healthy patients</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">false_negatives</span> <span class="o">=</span> <span class="mi">15</span>   <span class="c1"># Misses 15 cancer patients</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">model2_accuracy</span> <span class="o">=</span> <span class="p">(</span><span class="n">true_positives</span> <span class="o">+</span> <span class="n">true_negatives</span><span class="p">)</span> <span class="o">/</span> <span class="n">total_patients</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">model2_precision</span> <span class="o">=</span> <span class="n">true_positives</span> <span class="o">/</span> <span class="p">(</span><span class="n">true_positives</span> <span class="o">+</span> <span class="n">false_positives</span><span class="p">)</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">model2_recall</span> <span class="o">=</span> <span class="n">true_positives</span> <span class="o">/</span> <span class="p">(</span><span class="n">true_positives</span> <span class="o">+</span> <span class="n">false_negatives</span><span class="p">)</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model 1 (always &#39;no cancer&#39;):&quot;</span><span class="p">)</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Accuracy: </span><span class="si">{</span><span class="n">model1_accuracy</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">  |  Recall: </span><span class="si">{</span><span class="n">model1_recall</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Model 2 (actual detector):&quot;</span><span class="p">)</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Accuracy: </span><span class="si">{</span><span class="n">model2_accuracy</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">  |  Precision: </span><span class="si">{</span><span class="n">model2_precision</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">  |  Recall: </span><span class="si">{</span><span class="n">model2_recall</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="c1"># Model 1: 90.0% accuracy, 0.0% recall — useless!</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="c1"># Model 2: 93.5% accuracy, 63.0% precision, 85.0% recall — actually useful</span>
+</span></code></pre></div>
+<p><strong>Framing practice:</strong> Take any vague AI idea and make it concrete:</p>
+<table>
+<thead>
+<tr>
+<th>Vague Idea</th>
+<th>Input (X)</th>
+<th>Output (Y)</th>
+<th>Metric</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"AI for music"</td>
+<td>Audio spectrogram</td>
+<td>Genre label</td>
+<td>Accuracy</td>
+<td>Classification</td>
+</tr>
+<tr>
+<td>"AI for weather"</td>
+<td>Temperature, humidity, pressure (time series)</td>
+<td>Tomorrow's high temp</td>
+<td>MAE (°F)</td>
+<td>Regression</td>
+</tr>
+<tr>
+<td>"AI for spam"</td>
+<td>Email text</td>
+<td>Spam / Not spam</td>
+<td>F1-score</td>
+<td>Classification</td>
+</tr>
+<tr>
+<td>"AI for recommendations"</td>
+<td>User watch history</td>
+<td>List of movies to suggest</td>
+<td>Click-through rate</td>
+<td>Ranking</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Free Resources:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Type</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ML Problem Framing — Google</td>
+<td>Free course</td>
+<td><a href="https://developers.google.com/machine-learning/problem-framing">https://developers.google.com/machine-learning/problem-framing</a></td>
+</tr>
+<tr>
+<td>Kaggle Datasets</td>
+<td>Dataset repository</td>
+<td><a href="https://www.kaggle.com/datasets">https://www.kaggle.com/datasets</a></td>
+</tr>
+<tr>
+<td>Hugging Face Datasets</td>
+<td>Dataset repository</td>
+<td><a href="https://huggingface.co/datasets">https://huggingface.co/datasets</a></td>
+</tr>
+<tr>
+<td>UCI ML Repository</td>
+<td>Dataset repository</td>
+<td><a href="https://archive.ics.uci.edu">https://archive.ics.uci.edu</a></td>
+</tr>
+<tr>
+<td>Google Dataset Search</td>
+<td>Search engine</td>
+<td><a href="https://datasetsearch.research.google.com">https://datasetsearch.research.google.com</a></td>
+</tr>
+<tr>
+<td>StatQuest: ML Fundamentals</td>
+<td>Video playlist</td>
+<td><a href="https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF">https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="lesson-20-k-nearest-neighbors-your-first-real-algorithm">Lesson 20: k-Nearest Neighbors — Your First Real Algorithm<a class="headerlink" href="#lesson-20-k-nearest-neighbors-your-first-real-algorithm" title="Permanent link">&para;</a></h3>
+<p>k-Nearest Neighbors (k-NN) is the most intuitive ML algorithm: <strong>to classify something new, look at what it's closest to</strong>. If you move to a new neighborhood and 4 of your 5 nearest neighbors are dog people, you're probably in dog-people territory. That's k-NN.</p>
+<div class="diagram-wrapper" markdown="0">
+<svg viewBox="0 0 600 500" style="max-width:560px" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>
+          .knn-axis { stroke: #64748b; stroke-width: 1.5; }
+          .knn-label { font-family: sans-serif; font-size: 12px; fill: #475569; }
+          .knn-title { font-family: sans-serif; font-size: 14px; font-weight: bold; fill: #1e293b; }
+          .knn-line { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4,3; }
+          @media (prefers-color-scheme: dark) {
+            .knn-axis { stroke: #94a3b8;         .knn-label { fill: #94a3b8; }
+        .knn-title { fill: #e2e8f0; }
+      }
+            .knn-label { fill: #94a3b8; }
+            .knn-title { fill: #e2e8f0; }
+            .knn-line { stroke: #475569; }
+                  .knn-title { fill: #e2e8f0; }
+      }
+        </style>
+      </defs>
+
+      <!-- Background -->
+      <rect width="600" height="500" fill="white"/>
+      <rect width="600" height="500" fill="none" style="display:none"/>
+
+      <!-- Title -->
+      <text x="300" y="30" text-anchor="middle" class="knn-title">k-NN Classification (k=3)</text>
+
+      <!-- Axes -->
+      <line x1="60" y1="60" x2="60" y2="430" class="knn-axis"/>
+      <line x1="60" y1="430" x2="560" y2="430" class="knn-axis"/>
+      <text x="310" y="470" text-anchor="middle" class="knn-label">Feature 1</text>
+      <text x="25" y="245" text-anchor="middle" class="knn-label" transform="rotate(-90,25,245)">Feature 2</text>
+
+      <!-- Class A points (blue circles) - spread out, far from new point -->
+      <circle cx="110" cy="350" r="7" fill="#3b82f6" opacity="0.8"/>
+      <circle cx="140" cy="310" r="7" fill="#3b82f6" opacity="0.8"/>
+      <circle cx="100" cy="280" r="7" fill="#3b82f6" opacity="0.8"/>
+      <circle cx="170" cy="370" r="7" fill="#3b82f6" opacity="0.8"/>
+      <circle cx="130" cy="240" r="7" fill="#3b82f6" opacity="0.8"/>
+      <circle cx="160" cy="200" r="7" fill="#3b82f6" opacity="0.8"/>
+      <!-- 2 nearest Class A neighbors (blue) close to new point -->
+      <circle cx="220" cy="180" r="7" fill="#3b82f6" opacity="0.8"/>
+      <circle cx="240" cy="260" r="7" fill="#3b82f6" opacity="0.8"/>
+
+      <!-- Class B points (green circles) - spread out, far from new point -->
+      <circle cx="430" cy="160" r="7" fill="#10b981" opacity="0.8"/>
+      <circle cx="460" cy="200" r="7" fill="#10b981" opacity="0.8"/>
+      <circle cx="400" cy="130" r="7" fill="#10b981" opacity="0.8"/>
+      <circle cx="480" cy="140" r="7" fill="#10b981" opacity="0.8"/>
+      <circle cx="500" cy="250" r="7" fill="#10b981" opacity="0.8"/>
+      <circle cx="440" cy="300" r="7" fill="#10b981" opacity="0.8"/>
+      <!-- 1 nearest Class B neighbor (green) close to new point -->
+      <circle cx="340" cy="200" r="7" fill="#10b981" opacity="0.8"/>
+
+      <!-- k=3 neighbor circle (dashed) centered on new point -->
+      <circle cx="280" cy="220" r="120" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8,4"/>
+
+      <!-- Distance lines from new point to 3 nearest neighbors -->
+      <line x1="280" y1="220" x2="220" y2="180" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="280" y1="220" x2="240" y2="260" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="280" y1="220" x2="340" y2="200" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+      <!-- New point (star/diamond shape) -->
+      <polygon points="280,200 292,216 280,232 268,216" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+      <text x="295" y="215" class="knn-label" font-size="11px" fill="#d97706">New point</text>
+
+      <!-- k=3 label on circle -->
+      <text x="280" y="96" text-anchor="middle" class="knn-label" fill="#d97706" font-weight="bold">k=3 neighbors</text>
+
+      <!-- Legend -->
+      <rect x="380" y="370" width="170" height="80" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <circle cx="400" cy="390" r="6" fill="#3b82f6" opacity="0.8"/>
+      <text x="412" y="394" class="knn-label">Class A (Blue)</text>
+      <circle cx="400" cy="412" r="6" fill="#10b981" opacity="0.8"/>
+      <text x="412" y="416" class="knn-label">Class B (Green)</text>
+      <polygon points="400,427 408,437 400,447 392,437" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+      <text x="412" y="441" class="knn-label">Query point</text>
+
+      <!-- Prediction label -->
+      <text x="280" y="390" text-anchor="middle" class="knn-label" font-size="13px">
+        2 Blue, 1 Green → Predict: <tspan fill="#3b82f6" font-weight="bold">Class A</tspan>
+      </text>
+    </svg>
+<div class="diagram-caption">Figure: Figure: k-NN classifier finds 3 nearest neighbors and assigns class by majority vote</div>
+</div>
+
+<p>Unlike most ML algorithms, k-NN has <strong>no training step</strong>. It simply memorizes all the data. When a new point arrives, it calculates the distance to every stored point, finds the k closest ones, and takes a majority vote. This makes it a <strong>lazy learner</strong> — it does all the work at prediction time.</p>
+<p><strong>How k-NN works, step by step:</strong></p>
+<ol>
+<li>Store all training data (features + labels)</li>
+<li>New point arrives — calculate distance from it to every training point</li>
+<li>Sort by distance, take the k closest neighbors</li>
+<li>Majority vote: whatever label appears most among the k neighbors is the prediction</li>
+</ol>
+<p><strong>The role of k:</strong> This single parameter controls the model's behavior dramatically:
+- <strong>k = 1</strong>: classify based on the single closest point. Very sensitive to noise — one mislabeled point can flip predictions.
+- <strong>k = 5</strong>: smoother boundaries, more robust. The majority vote filters out individual noise.
+- <strong>k = n (all data)</strong>: always predicts the most common class overall — ignores local structure entirely.</p>
+<p><strong>Math Connection (ML1 — Foundational):</strong></p>
+<p>Distance on a number line: how far apart are 3 and 7? |7 - 3| = 4. That's distance in one dimension.</p>
+<p>The vote is just counting: with k=5 neighbors, if 3 say "cat" and 2 say "dog", the answer is "cat." Majority wins.</p>
+<p><strong>Math Connection (ML2 — Algebra &amp; Functions):</strong></p>
+<p><strong>Euclidean distance</strong> in 2D — the same formula from geometry class:</p>
+<p>d = √((x₂ - x₁)² + (y₂ - y₁)²)</p>
+<p><em>Worked example:</em> You have three flowers with petal length and width measured. A new flower appears at (4.5, 1.5). Which class is it?</p>
+<table>
+<thead>
+<tr>
+<th>Flower</th>
+<th>Petal Length</th>
+<th>Petal Width</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1.4</td>
+<td>0.2</td>
+<td>Setosa</td>
+</tr>
+<tr>
+<td>B</td>
+<td>4.7</td>
+<td>1.4</td>
+<td>Versicolor</td>
+</tr>
+<tr>
+<td>C</td>
+<td>5.9</td>
+<td>2.1</td>
+<td>Virginica</td>
+</tr>
+</tbody>
+</table>
+<p>Distance to A: √((4.5-1.4)² + (1.5-0.2)²) = √(9.61 + 1.69) = √11.3 ≈ 3.36
+Distance to B: √((4.5-4.7)² + (1.5-1.4)²) = √(0.04 + 0.01) = √0.05 ≈ 0.22
+Distance to C: √((4.5-5.9)² + (1.5-2.1)²) = √(1.96 + 0.36) = √2.32 ≈ 1.52</p>
+<p>With k=1, the nearest neighbor is B (Versicolor) → prediction: <strong>Versicolor</strong>.</p>
+<p><strong>Extension to many dimensions</strong>: with 10 features, distance = √(Σ(aᵢ - bᵢ)²) for i=1 to 10. Same formula, just more terms under the square root.</p>
+<p><strong>Math Connection (ML3 — Advanced):</strong></p>
+<p><strong>Other distance metrics</strong> exist because Euclidean distance isn't always the best choice:</p>
+<ul>
+<li><strong>Manhattan distance</strong> = Σ|aᵢ - bᵢ| — like navigating a city grid, you can only move along streets, not diagonally</li>
+<li><strong>Cosine similarity</strong> = (A · B) / (|A| × |B|) — measures the <em>angle</em> between vectors, ignoring magnitude. Two documents about the same topic will be similar even if one is twice as long.</li>
+</ul>
+<p><strong>Feature scaling is critical</strong>: if height is in cm (150–190) and weight in kg (50–100), height dominates the distance calculation simply because its numbers are bigger. <strong>Z-score normalization</strong> fixes this: z = (x - μ) / σ for each feature, putting everything on the same scale.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># k-NN from scratch — see exactly how it works</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">def</span> <span class="nf">knn_predict</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">new_point</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Classify new_point using k-nearest neighbors.&quot;&quot;&quot;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="c1"># Step 1: Calculate distance to every training point</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">distances</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)):</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">X_train</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">new_point</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">distances</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">d</span><span class="p">,</span> <span class="n">y_train</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="c1"># Step 2: Sort by distance, take k closest</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="n">distances</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">k_nearest</span> <span class="o">=</span> <span class="n">distances</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="c1"># Step 3: Majority vote</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">label</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">k_nearest</span><span class="p">]</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">prediction</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">labels</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">labels</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="k">return</span> <span class="n">prediction</span><span class="p">,</span> <span class="n">k_nearest</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="c1"># Iris-like data: petal_length, petal_width</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="n">X_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="p">[</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">],</span>  <span class="c1"># Setosa</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    <span class="p">[</span><span class="mf">4.7</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.9</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">],</span>  <span class="c1"># Versicolor</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    <span class="p">[</span><span class="mf">5.9</span><span class="p">,</span> <span class="mf">2.1</span><span class="p">],</span> <span class="p">[</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.8</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">],</span>  <span class="c1"># Virginica</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="p">])</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="n">y_train</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Setosa&#39;</span><span class="p">,</span> <span class="s1">&#39;Setosa&#39;</span><span class="p">,</span> <span class="s1">&#39;Setosa&#39;</span><span class="p">,</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>           <span class="s1">&#39;Versicolor&#39;</span><span class="p">,</span> <span class="s1">&#39;Versicolor&#39;</span><span class="p">,</span> <span class="s1">&#39;Versicolor&#39;</span><span class="p">,</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>           <span class="s1">&#39;Virginica&#39;</span><span class="p">,</span> <span class="s1">&#39;Virginica&#39;</span><span class="p">,</span> <span class="s1">&#39;Virginica&#39;</span><span class="p">]</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="c1"># Classify a new flower</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="n">new_flower</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">4.6</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">])</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="n">pred</span><span class="p">,</span> <span class="n">neighbors</span> <span class="o">=</span> <span class="n">knn_predict</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">new_flower</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;New flower </span><span class="si">{</span><span class="n">new_flower</span><span class="si">}</span><span class="s2"> → Predicted: </span><span class="si">{</span><span class="n">pred</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;3 nearest neighbors:&quot;</span><span class="p">)</span>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="k">for</span> <span class="n">dist</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">neighbors</span><span class="p">:</span>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: distance = </span><span class="si">{</span><span class="n">dist</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="c1"># Now with scikit-learn (production code):</span>
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="kn">from</span> <span class="nn">sklearn.neighbors</span> <span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="kn">from</span> <span class="nn">sklearn.preprocessing</span> <span class="kn">import</span> <span class="n">StandardScaler</span>
+</span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>
+</span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="c1"># Always scale features first!</span>
+</span><span id="__span-1-45"><a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="n">scaler</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span>
+</span><span id="__span-1-46"><a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="n">X_scaled</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+</span><span id="__span-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>
+</span><span id="__span-1-48"><a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="n">knn</span> <span class="o">=</span> <span class="n">KNeighborsClassifier</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-1-49"><a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="n">knn</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_scaled</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+</span><span id="__span-1-50"><a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a>
+</span><span id="__span-1-51"><a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="n">new_scaled</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="n">new_flower</span><span class="p">])</span>
+</span><span id="__span-1-52"><a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">scikit-learn prediction: </span><span class="si">{</span><span class="n">knn</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new_scaled</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>The curse of dimensionality:</strong> In 2-3 dimensions, k-NN works beautifully. But in high dimensions (100+ features), something strange happens: all points become roughly equidistant. The concept of "nearest" becomes meaningless. This is why k-NN is rarely used with raw high-dimensional data — you need <strong>feature selection</strong> or <strong>dimensionality reduction</strong> first (covered in Level 3).</p>
+<p><strong>Free Resources:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Type</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k-NN Clearly Explained — StatQuest</td>
+<td>Video (7 min)</td>
+<td><a href="https://www.youtube.com/watch?v=HVXime0nQeI">https://www.youtube.com/watch?v=HVXime0nQeI</a></td>
+</tr>
+<tr>
+<td>Intro to ML — Kaggle Learn</td>
+<td>Free micro-course</td>
+<td><a href="https://www.kaggle.com/learn/intro-to-machine-learning">https://www.kaggle.com/learn/intro-to-machine-learning</a></td>
+</tr>
+<tr>
+<td>scikit-learn k-NN Tutorial</td>
+<td>Documentation</td>
+<td><a href="https://scikit-learn.org/stable/modules/neighbors.html">https://scikit-learn.org/stable/modules/neighbors.html</a></td>
+</tr>
+<tr>
+<td>Bias-Variance Tradeoff — MLU Explain</td>
+<td>Interactive</td>
+<td><a href="https://mlu-explain.github.io/bias-variance/">https://mlu-explain.github.io/bias-variance/</a></td>
+</tr>
+<tr>
+<td>Distance Formula — Khan Academy</td>
+<td>Interactive</td>
+<td><a href="https://www.khanacademy.org/math/geometry/hs-geo-analytic-geometry/hs-geo-distance-and-midpoints/v/distance-formula">https://www.khanacademy.org/math/geometry/hs-geo-analytic-geometry/hs-geo-distance-and-midpoints/v/distance-formula</a></td>
+</tr>
+<tr>
+<td>Google ML Crash Course — First Steps</td>
+<td>Free course</td>
+<td><a href="https://developers.google.com/machine-learning/crash-course">https://developers.google.com/machine-learning/crash-course</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="lesson-21-linear-regression-drawing-the-best-line">Lesson 21: Linear Regression — Drawing the Best Line<a class="headerlink" href="#lesson-21-linear-regression-drawing-the-best-line" title="Permanent link">&para;</a></h3>
+<p>Remember <strong>y = mx + b</strong> from algebra? That equation is the foundation of most machine learning. In ML, we just rename the parts: m becomes a <strong>weight</strong> (how important a feature is), x becomes a <strong>feature</strong> (input data), b becomes the <strong>bias</strong> (baseline prediction), and y becomes the <strong>prediction</strong>. Linear regression finds the best values for m and b so that the line fits the data as closely as possible.</p>
+<div class="diagram-wrapper" markdown="0">
+<svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" style="max-width:560px">
+  <defs>
+    <style>
+      .lr-axis { stroke: #94a3b8; stroke-width: 2; }
+      .lr-point { stroke-width: 1.5; }
+      .lr-label { font-family: 'Inter', sans-serif; font-size: 12px; fill: #64748b; text-anchor: middle; }
+      .lr-title { font-family: 'Inter', sans-serif; font-size: 14px; fill: #334155; font-weight: 600; }
+      .lr-equation { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: #3b82f6; font-weight: 600; }
+      .lr-error { font-family: 'Inter', sans-serif; font-size: 11px; fill: #ef4444; font-weight: 600; }
+      @media (prefers-color-scheme: dark) {
+        .lr-axis { stroke: #475569;         .lr-title { fill: #cbd5e1; }
+      }
+        .lr-label { fill: #94a3b8; }
+        .lr-title { fill: #cbd5e1; }
+        .lr-equation { fill: #60a5fa; }
+        .lr-error { fill: #fca5a5; }
+      }
+    </style>
+  </defs>
+  <!-- Title -->
+  <text x="300" y="25" class="lr-title">Linear Regression: Best-Fit Line</text>
+  <!-- Axes -->
+  <line x1="60" y1="420" x2="550" y2="420" class="lr-axis"/>
+  <line x1="60" y1="50" x2="60" y2="420" class="lr-axis"/>
+  <text x="570" y="425" class="lr-label">X</text>
+  <text x="25" y="30" class="lr-label">Y</text>
+
+  <!-- Data points -->
+  <circle cx="100" cy="380" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="150" cy="340" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="170" cy="310" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="220" cy="280" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="250" cy="240" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="310" cy="180" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="360" cy="130" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="420" cy="100" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="470" cy="70" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+  <circle cx="510" cy="60" r="5" fill="#3b82f6" opacity="0.7" class="lr-point"/>
+
+  <!-- Best-fit line -->
+  <line x1="60" y1="430" x2="550" y2="50" stroke="#3b82f6" stroke-width="2.5"/>
+
+  <!-- Residual lines (vertical dashed lines from points to line) -->
+  <!-- Point at (150, 340) -->
+  <line x1="150" y1="340" x2="150" y2="363" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="155" y="355" class="lr-error">error</text>
+
+  <!-- Point at (250, 240) -->
+  <line x1="250" y1="240" x2="250" y2="263" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Point at (420, 100) -->
+  <line x1="420" y1="100" x2="420" y2="113" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Equation label -->
+  <text x="80" y="460" class="lr-equation">y = mx + b</text>
+</svg>
+<div class="diagram-caption">Figure: Figure: Linear regression fits a line through data points, minimizing residual errors</div>
+</div>
+
+<p>This is your first <strong>regression</strong> algorithm — it predicts a continuous number (like price, temperature, or score) rather than a category.</p>
+<p><strong>The core idea:</strong> Given data points scattered on a graph, find the straight line that minimizes the total error between the line's predictions and the actual values.</p>
+<p><strong>What makes a line "best"?</strong></p>
+<p>Imagine 5 houses with their square footage and sale price:</p>
+<table>
+<thead>
+<tr>
+<th>Sqft (x)</th>
+<th>Price in $K (y)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>800</td>
+<td>150</td>
+</tr>
+<tr>
+<td>1200</td>
+<td>220</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>280</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>350</td>
+</tr>
+<tr>
+<td>2500</td>
+<td>410</td>
+</tr>
+</tbody>
+</table>
+<p>You could draw many lines through this data. For any line y = mx + b, the <strong>residual</strong> for each point is the vertical distance between the actual price and the line's prediction: residual = actual - predicted.</p>
+<p>The <strong>best</strong> line minimizes the <strong>Sum of Squared Errors (SSE)</strong>:</p>
+<p>SSE = Σ(actualᵢ - predictedᵢ)²</p>
+<p>Why squared? Because some residuals are positive (above the line) and some negative (below). Squaring makes them all positive and penalizes large errors disproportionately — a single prediction that's off by $100K hurts more than ten predictions off by $10K each.</p>
+<p><strong>Math Connection (ML2 — Algebra &amp; Functions):</strong></p>
+<p><em>Worked example — fitting a line by hand:</em></p>
+<p>For our house data, let's try the line y = 0.16x + 30 (price = $160 per sqft + $30K base):</p>
+<table>
+<thead>
+<tr>
+<th>Sqft</th>
+<th>Actual ($K)</th>
+<th>Predicted ($K)</th>
+<th>Residual</th>
+<th>Residual²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>800</td>
+<td>150</td>
+<td>158</td>
+<td>-8</td>
+<td>64</td>
+</tr>
+<tr>
+<td>1200</td>
+<td>220</td>
+<td>222</td>
+<td>-2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>280</td>
+<td>270</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>350</td>
+<td>350</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2500</td>
+<td>410</td>
+<td>430</td>
+<td>-20</td>
+<td>400</td>
+</tr>
+</tbody>
+</table>
+<p>SSE = 64 + 4 + 100 + 0 + 400 = <strong>568</strong></p>
+<p>A different line y = 0.15x + 35 might give SSE = 520. The algorithm tries every possible line (mathematically, not by brute force) and finds the one with the absolute minimum SSE.</p>
+<p><strong>Math Connection (ML3 — Advanced):</strong></p>
+<p>The optimal weights can be calculated directly using the <strong>normal equation</strong>:</p>
+<p>w = (XᵀX)⁻¹Xᵀy</p>
+<p>This uses matrix transpose (Xᵀ), matrix multiplication, and matrix inverse — all linear algebra concepts you'll dive deep into in Level 4. For now, know that this formula gives you the mathematically perfect solution in one step.</p>
+<p><strong>R² score</strong> measures how good your model is: R² = 1 - (SSE / SST), where SST = Σ(yᵢ - ȳ)² is the total variance. R² = 1.0 means perfect predictions. R² = 0 means your model is no better than just guessing the mean every time. R² can even be negative if your model is worse than guessing.</p>
+<p><strong>Multiple regression</strong>: with 2+ features (e.g., sqft AND bedrooms AND age), you fit a <strong>hyperplane</strong> instead of a line: y = w₁x₁ + w₂x₂ + w₃x₃ + b. Same math, higher dimensions.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Linear regression from scratch — see every step</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Data: square footage → price ($K)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1200</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">2500</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">150</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">280</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">410</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># Method 1: Manual calculation using the closed-form solution</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># For simple linear regression: y = mx + b</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># m = Σ(xi - x̄)(yi - ȳ) / Σ(xi - x̄)²</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># b = ȳ - m * x̄</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">x_mean</span><span class="p">,</span> <span class="n">y_mean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">X</span> <span class="o">-</span> <span class="n">x_mean</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">y_mean</span><span class="p">))</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">X</span> <span class="o">-</span> <span class="n">x_mean</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">b</span> <span class="o">=</span> <span class="n">y_mean</span> <span class="o">-</span> <span class="n">m</span> <span class="o">*</span> <span class="n">x_mean</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Best fit line: price = </span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> × sqft + </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Interpretation: each extra sqft adds $</span><span class="si">{</span><span class="n">m</span><span class="o">*</span><span class="mi">1000</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> to the price&quot;</span><span class="p">)</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Base price (0 sqft): $</span><span class="si">{</span><span class="n">b</span><span class="o">*</span><span class="mi">1000</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="c1"># Calculate predictions and errors</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="n">predictions</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">X</span> <span class="o">+</span> <span class="n">b</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">residuals</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="n">predictions</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">sse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">residuals</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="n">ss_total</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">y</span> <span class="o">-</span> <span class="n">y_mean</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="n">r_squared</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">sse</span> <span class="o">/</span> <span class="n">ss_total</span><span class="p">)</span>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Residuals: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;SSE: </span><span class="si">{</span><span class="n">sse</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;R² score: </span><span class="si">{</span><span class="n">r_squared</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Should be close to 1.0</span>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="c1"># Predict a new house</span>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="n">new_sqft</span> <span class="o">=</span> <span class="mi">1800</span>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="n">predicted_price</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">new_sqft</span> <span class="o">+</span> <span class="n">b</span>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Predicted price for </span><span class="si">{</span><span class="n">new_sqft</span><span class="si">}</span><span class="s2"> sqft: $</span><span class="si">{</span><span class="n">predicted_price</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">K&quot;</span><span class="p">)</span>
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="c1"># Method 2: scikit-learn (what you&#39;ll use in practice)</span>
+</span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="kn">from</span> <span class="nn">sklearn.linear_model</span> <span class="kn">import</span> <span class="n">LinearRegression</span>
+</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>
+</span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span>
+</span><span id="__span-2-40"><a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">y</span><span class="p">)</span>
+</span><span id="__span-2-41"><a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">scikit-learn: price = </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> × sqft + </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">intercept_</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-2-42"><a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;R² = </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>Week 7 Project:</strong> Build a complete ML pipeline: load data → EDA → train k-NN or linear regression → evaluate. Compare against a "dumb baseline" (always predict the average). How much better is your model?</p>
+<p><strong>Free Resources:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Type</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear Regression — StatQuest</td>
+<td>Video (27 min)</td>
+<td><a href="https://www.youtube.com/watch?v=7ArmBVF2dCs">https://www.youtube.com/watch?v=7ArmBVF2dCs</a></td>
+</tr>
+<tr>
+<td>Linear Regression — Khan Academy</td>
+<td>Interactive</td>
+<td><a href="https://www.khanacademy.org/math/statistics-probability/describing-relationships-quantitative-data/introduction-to-trend-lines/v/fitting-a-line-to-data">https://www.khanacademy.org/math/statistics-probability/describing-relationships-quantitative-data/introduction-to-trend-lines/v/fitting-a-line-to-data</a></td>
+</tr>
+<tr>
+<td>Intermediate ML — Kaggle Learn</td>
+<td>Free micro-course</td>
+<td><a href="https://www.kaggle.com/learn/intermediate-machine-learning">https://www.kaggle.com/learn/intermediate-machine-learning</a></td>
+</tr>
+<tr>
+<td>Desmos Regression Tool</td>
+<td>Interactive tool</td>
+<td><a href="https://www.desmos.com/calculator">https://www.desmos.com/calculator</a></td>
+</tr>
+<tr>
+<td>scikit-learn Linear Regression</td>
+<td>Documentation</td>
+<td><a href="https://scikit-learn.org/stable/modules/linear_model.html">https://scikit-learn.org/stable/modules/linear_model.html</a></td>
+</tr>
+<tr>
+<td>Google ML Crash Course — Linear Regression</td>
+<td>Free course</td>
+<td><a href="https://developers.google.com/machine-learning/crash-course/linear-regression">https://developers.google.com/machine-learning/crash-course/linear-regression</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../week-06-statistics-distributions-data-literacy/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Week 6 · Statistics">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Week 6 · Statistics
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../week-08-09-domain-ai-building-prototypes/" class="md-footer__link md-footer__link--next" aria-label="Next: Week 8–9 · Domain AI">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Week 8–9 · Domain AI
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+      
+        <script src="../../assets/javascripts/os-color-scheme.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../assets/javascripts/goatcounter.js"></script>
+      
+        <script src="../../assets/javascripts/lesson-meta.js"></script>
+      
+        <script src="../../assets/javascripts/lesson-toc.js"></script>
+      
+    
+  </body>
+</html>
