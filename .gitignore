@@ -11,3 +11,6 @@ venv/
 ai-curriculum.md
 convert_curriculum.py
 scripts/
+
+# macOS Finder metadata
+.DS_Store
